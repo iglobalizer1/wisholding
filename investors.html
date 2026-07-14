@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Relations & News - Wish Holdings</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Fonts / Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ChartJS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Document download layout */
+        .document-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        .document-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition-normal);
+        }
+        .document-card:hover {
+            border-color: var(--color-accent);
+            background: rgba(255,255,255,0.04);
+            transform: translateY(-2px);
+        }
+        .document-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .document-icon {
+            font-size: 2rem;
+            color: var(--color-accent);
+        }
+
+        /* Chart card */
+        .chart-card {
+            background: rgba(10, 17, 40, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-md);
+            min-height: 350px;
+        }
+
+        /* News list */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+        .news-item {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-md);
+            transition: var(--transition-normal);
+        }
+        .news-item:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(212,175,55,0.2);
+        }
+        @media (min-width: 768px) {
+            .news-item {
+                grid-template-columns: 200px 1fr;
+            }
+        }
+        .news-item-img img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Inner Page Header -->
+    <section class="inner-hero">
+        <div class="inner-hero-bg"></div>
+        <div class="container text-center">
+            <span class="section-subtitle">Financial Performance & Governance</span>
+            <h1 class="text-white">Investor Relations</h1>
+            <p style="max-width: 600px; margin: 10px auto 0 auto;">Review audits, annual compliance filings, regional developments, and historical corporate charts.</p>
+        </div>
+    </section>
+
+    <!-- Financial Performance Dashboard (Chart.js) -->
+    <section class="section-padding" style="background-color: var(--color-primary);">
+        <div class="container">
+            <div class="text-center reveal" style="max-width: 600px; margin: 0 auto var(--spacing-xl) auto;">
+                <span class="section-subtitle">Key Indicators</span>
+                <h2 class="text-white">Financial Dashboard</h2>
+                <p>Growth performance trends for Wish Holdings Group exports and solarized facility capacity.</p>
+            </div>
+            
+            <div class="grid-2">
+                <!-- Revenue Chart -->
+                <div class="chart-card reveal">
+                    <h3 class="text-white text-center" style="margin-bottom:var(--spacing-md); font-size:1.2rem;">Revenue Growth ($ Millions)</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                
+                <!-- Export Volumes -->
+                <div class="chart-card reveal" style="transition-delay: 0.1s;">
+                    <h3 class="text-white text-center" style="margin-bottom:var(--spacing-md); font-size:1.2rem;">Export Volume by Destination (MT)</h3>
+                    <canvas id="exportsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Document Download Center -->
+    <section class="section-padding" style="background-color: var(--color-secondary);">
+        <div class="container">
+            <div class="text-center reveal" style="max-width: 600px; margin: 0 auto var(--spacing-sm) auto;">
+                <span class="section-subtitle">Governance Archives</span>
+                <h2 class="text-white">Corporate Downloads</h2>
+                <p>Access our recent audited statements, governance bylaws, and environmental audit files.</p>
+            </div>
+            
+            <div class="document-grid">
+                <!-- Doc 1 -->
+                <div class="document-card reveal" style="transition-delay:0.1s;" onclick="simulatePdfDownload('WishHoldings_AnnualReport_2025.pdf')">
+                    <div class="document-info">
+                        <div class="document-icon"><i class="fas fa-file-pdf text-danger"></i></div>
+                        <div>
+                            <h4 class="text-white" style="font-size:0.95rem;">Annual Report 2025</h4>
+                            <p style="font-size:0.75rem;">PDF Format | 8.4 MB</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size:0.7rem;"><i class="fas fa-download"></i></button>
+                </div>
+                
+                <!-- Doc 2 -->
+                <div class="document-card reveal" style="transition-delay:0.2s;" onclick="simulatePdfDownload('WishHoldings_AuditedFinancials_Q1_2026.pdf')">
+                    <div class="document-info">
+                        <div class="document-icon"><i class="fas fa-file-pdf text-danger"></i></div>
+                        <div>
+                            <h4 class="text-white" style="font-size:0.95rem;">Audited Financials Q1 2026</h4>
+                            <p style="font-size:0.75rem;">PDF Format | 3.2 MB</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size:0.7rem;"><i class="fas fa-download"></i></button>
+                </div>
+
+                <!-- Doc 3 -->
+                <div class="document-card reveal" style="transition-delay:0.3s;" onclick="simulatePdfDownload('WishHoldings_Environmental_Impact_2025.pdf')">
+                    <div class="document-info">
+                        <div class="document-icon"><i class="fas fa-file-pdf text-danger"></i></div>
+                        <div>
+                            <h4 class="text-white" style="font-size:0.95rem;">Sustainability Audit 2025</h4>
+                            <p style="font-size:0.75rem;">PDF Format | 5.1 MB</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size:0.7rem;"><i class="fas fa-download"></i></button>
+                </div>
+
+                <!-- Doc 4 -->
+                <div class="document-card reveal" style="transition-delay:0.4s;" onclick="simulatePdfDownload('WishHoldings_Corporate_Governance_Bylaws.pdf')">
+                    <div class="document-info">
+                        <div class="document-icon"><i class="fas fa-file-pdf text-danger"></i></div>
+                        <div>
+                            <h4 class="text-white" style="font-size:0.95rem;">Governance & Bylaws</h4>
+                            <p style="font-size:0.75rem;">PDF Format | 1.8 MB</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size:0.7rem;"><i class="fas fa-download"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="section-padding" style="background-color: var(--color-primary);">
+        <div class="container">
+            <div class="text-center reveal" style="max-width: 600px; margin: 0 auto var(--spacing-xl) auto;">
+                <span class="section-subtitle">Press Room</span>
+                <h2 class="text-white">Corporate News Announcements</h2>
+                <p>Official announcements, operational rollouts, and media coverage.</p>
+            </div>
+            
+            <div class="news-list" id="news-container-listing">
+                <!-- Loaded dynamically from WishDB -->
+            </div>
+        </div>
+    </section>
+
+    <!-- JS Files -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Render Charts
+            const ctxRev = document.getElementById('revenueChart');
+            const ctxExp = document.getElementById('exportsChart');
+
+            if (ctxRev) {
+                new Chart(ctxRev, {
+                    type: 'line',
+                    data: {
+                        labels: ['2021', '2022', '2023', '2024', '2025', '2026 (Proj)'],
+                        datasets: [{
+                            label: 'Total Revenue ($M)',
+                            data: [12.4, 15.8, 19.2, 24.5, 31.2, 38.5],
+                            borderColor: '#D4AF37',
+                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { labels: { color: '#FFF' } }
+                        },
+                        scales: {
+                            x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#FFF' } },
+                            y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#FFF' } }
+                        }
+                    }
+                });
+            }
+
+            if (ctxExp) {
+                new Chart(ctxExp, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Japan', 'Europe', 'North America', 'UK', 'Australia', 'Other'],
+                        datasets: [{
+                            label: 'Tonnage (MT)',
+                            data: [3100, 2400, 1200, 950, 800, 600],
+                            backgroundColor: [
+                                '#D4AF37',
+                                '#00F2FE',
+                                '#4FACFE',
+                                '#00FFE0',
+                                '#D4AF37',
+                                'rgba(255,255,255,0.2)'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: '#FFF' } },
+                            y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#FFF' } }
+                        }
+                    }
+                });
+            }
+
+            // Render News List
+            const blogs = window.WishDB ? window.WishDB.getBlogs() : [];
+            const container = document.getElementById("news-container-listing");
+            if (container && blogs.length > 0) {
+                container.innerHTML = blogs.map(blog => `
+                    <div class="news-item reveal">
+                        <div class="news-item-img">
+                            <img src="${blog.image}" alt="${blog.title}">
+                        </div>
+                        <div style="display:flex; flex-direction:column; justify-content:center;">
+                            <span class="text-gold" style="font-size:0.75rem; text-transform:uppercase; font-weight:600; letter-spacing:1px;">
+                                ${blog.category} | ${blog.date}
+                            </span>
+                            <h3 class="text-white" style="font-size:1.3rem; margin:5px 0 10px 0;">${blog.title}</h3>
+                            <p style="font-size:0.9rem; line-height:1.6; color:#CBD5E1; margin-bottom:10px;">${blog.content}</p>
+                            <p style="font-size:0.8rem; color:var(--color-muted);">Published by: <strong>${blog.author}</strong></p>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Re-trigger scroll reveal
+                if (typeof window.initScrollReveal === "function") {
+                    window.initScrollReveal();
+                }
+            }
+        });
+
+        function simulatePdfDownload(file) {
+            alert(`Initiating download archive: ${file}\nAccessing investor security gateway...`);
+        }
+    </script>
+</body>
+</html>

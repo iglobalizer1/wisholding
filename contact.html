@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Inquiries | Regional Headquarters - Wish Holdings</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Fonts / Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Map Embed styling */
+        .map-wrapper {
+            width: 100%;
+            height: 380px;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: var(--spacing-xl);
+            background: var(--color-secondary);
+        }
+
+        /* Offices grids */
+        .office-card {
+            border-left: 2px solid var(--color-accent);
+        }
+        .office-title {
+            font-size: 1.15rem;
+            color: #FFFFFF;
+            margin-bottom: 5px;
+        }
+
+        /* Call links custom */
+        .contact-cta-card {
+            text-align: center;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-normal);
+        }
+        .contact-cta-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+        .contact-cta-icon {
+            font-size: 2rem;
+            color: var(--color-accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Inner Page Header -->
+    <section class="inner-hero">
+        <div class="inner-hero-bg"></div>
+        <div class="container text-center">
+            <span class="section-subtitle">Get In Touch</span>
+            <h1 class="text-white">Contact Our Offices</h1>
+            <p style="max-width: 600px; margin: 10px auto 0 auto;">Connect directly with our regional trade departments, manufacturing divisions, or executive administration.</p>
+        </div>
+    </section>
+
+    <!-- Map & Contact options -->
+    <section class="section-padding" style="background-color: var(--color-primary);">
+        <div class="container">
+            
+            <!-- Dynamic styled vector map simulator -->
+            <div class="reveal map-wrapper">
+                <!-- Using styled Google map embed focusing on Malé Maldives, customized dark mode using CSS filters! -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15930.569421295328!2d73.50428585!3d4.17549585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x24b59f3333333333%3A0x3333333333333333!2sMale%2C%20Maldives!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" 
+                        width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg) opacity(85%);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: var(--spacing-xl);">
+                <div class="contact-cta-card reveal" style="transition-delay:0.1s;">
+                    <div class="contact-cta-icon"><i class="fab fa-whatsapp"></i></div>
+                    <h4 class="text-white">WhatsApp Chat</h4>
+                    <p style="font-size:0.85rem; color:var(--color-muted);">Chat with our export desk instantly for shipping updates.</p>
+                    <a href="https://wa.me/9607778899" target="_blank" class="btn btn-outline" style="padding: 6px 16px; font-size:0.75rem;">Open Chat</a>
+                </div>
+                
+                <div class="contact-cta-card reveal" style="transition-delay:0.2s;">
+                    <div class="contact-cta-icon"><i class="fas fa-envelope"></i></div>
+                    <h4 class="text-white">Email Trade Desk</h4>
+                    <p style="font-size:0.85rem; color:var(--color-muted);">Send general inquiries, CVs, or investor documents.</p>
+                    <a href="mailto:trade@wishholdings.co" class="btn btn-outline" style="padding: 6px 16px; font-size:0.75rem;">Send Email</a>
+                </div>
+
+                <div class="contact-cta-card reveal" style="transition-delay:0.3s;">
+                    <div class="contact-cta-icon"><i class="fas fa-phone-volume"></i></div>
+                    <h4 class="text-white">Direct Phone Call</h4>
+                    <p style="font-size:0.85rem; color:var(--color-muted);">Dial Maldives headquarters for urgent logistics routing.</p>
+                    <a href="tel:+9603334455" class="btn btn-outline" style="padding: 6px 16px; font-size:0.75rem;">Call HQ</a>
+                </div>
+            </div>
+
+            <div class="grid-2" style="gap: var(--spacing-xl);">
+                <!-- Inquiry Form -->
+                <div class="reveal">
+                    <span class="section-subtitle">Online Inquiry</span>
+                    <h2 class="text-white" style="margin-bottom: var(--spacing-md);">Send Message</h2>
+                    
+                    <form id="contact-inquiry-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="form-name" required placeholder="Sophia Zhang">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="form-email" required placeholder="s.zhang@globetrade.cn">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Department Selection</label>
+                            <select class="form-control" id="form-dept" required style="background: var(--color-secondary); color:#FFF;">
+                                <option value="Sales & Inquiries">Sales & B2B Inquiries</option>
+                                <option value="Careers & HR">Careers & Human Resources</option>
+                                <option value="Investor Relations">Investor Relations</option>
+                                <option value="Public Relations">PR & Media</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Your Message</label>
+                            <textarea class="form-control" id="form-message" rows="5" required placeholder="Detail your inquiries..."></textarea>
+                        </div>
+                        
+                        <div style="margin-top:var(--spacing-md);">
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Message</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Regional offices lists -->
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <span class="section-subtitle">Our Footprint</span>
+                    <h2 class="text-white" style="margin-bottom: var(--spacing-md);">Regional Offices</h2>
+                    
+                    <div style="display:flex; flex-direction:column; gap: var(--spacing-md);">
+                        <div class="glass-card office-card">
+                            <h4 class="office-title">Maldives Headquarters</h4>
+                            <p style="font-size:0.85rem; line-height:1.5;">
+                                H. Ocean Tower, 4th Floor, Boduthakurufaanu Magu, Malé, Maldives<br>
+                                Phone: +960 333 4455 | Email: hq@wishholdings.co
+                            </p>
+                        </div>
+
+                        <div class="glass-card office-card">
+                            <h4 class="office-title">Himmafushi Processing Center</h4>
+                            <p style="font-size:0.85rem; line-height:1.5;">
+                                Industrial Harbor, Himmafushi Island, Maldives<br>
+                                Operations Desk: +960 777 1212 | plant@wishholdings.co
+                            </p>
+                        </div>
+
+                        <div class="glass-card office-card">
+                            <h4 class="office-title">European Logistics Desk</h4>
+                            <p style="font-size:0.85rem; line-height:1.5;">
+                                Neuer Wall 63, 20354 Hamburg, Germany<br>
+                                Phone: +49 40 555 9292 | trade.eu@wishholdings.co
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JS Files -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("contact-inquiry-form");
+            if (form) {
+                form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+
+                    const newContact = {
+                        name: document.getElementById("form-name").value,
+                        email: document.getElementById("form-email").value,
+                        department: document.getElementById("form-dept").value,
+                        message: document.getElementById("form-message").value
+                    };
+
+                    if (window.WishDB) {
+                        window.WishDB.addContact(newContact);
+                        alert(`Thank you, ${newContact.name}!\nYour message for our '${newContact.department}' department has been logged.\nAn administrator will respond to ${newContact.email} shortly.`);
+                        form.reset();
+                    } else {
+                        alert("Database submission error. Please try again.");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

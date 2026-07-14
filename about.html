@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Corporate Profile - Wish Holdings</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Fonts / Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Timeline styling */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) 0;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--color-accent);
+            border: 4px solid var(--color-primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .left-timeline {
+            left: 0;
+            text-align: right;
+        }
+        .right-timeline {
+            left: 50%;
+        }
+        .right-timeline::after {
+            left: -8px;
+        }
+        .timeline-content {
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-md);
+            position: relative;
+        }
+        .timeline-year {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        @media screen and (max-width: 768px) {
+            .timeline-container::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item::after {
+                left: 23px;
+            }
+            .left-timeline {
+                left: 0;
+                text-align: left;
+            }
+            .right-timeline {
+                left: 0;
+            }
+        }
+
+        /* Value Cards */
+        .value-card {
+            border-top: 3px solid var(--color-accent);
+        }
+
+        /* Leader cards */
+        .leader-card {
+            overflow: hidden;
+            border-radius: var(--border-radius-md);
+            position: relative;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition-normal);
+        }
+        .leader-img {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+        .leader-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+        .leader-card:hover .leader-img img {
+            transform: scale(1.04);
+        }
+        .leader-info {
+            padding: var(--spacing-md);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Inner Page Header -->
+    <section class="inner-hero">
+        <div class="inner-hero-bg"></div>
+        <div class="container text-center">
+            <span class="section-subtitle">Our Identity</span>
+            <h1 class="text-white">Corporate Profile</h1>
+            <p style="max-width: 600px; margin: 10px auto 0 auto;">Wish Holdings is a key Maldivian enterprise committed to world-class food processing, B2B trade, and regional sustainable growth.</p>
+        </div>
+    </section>
+
+    <!-- Chairman's Message -->
+    <section class="section-padding" style="background-color: var(--color-primary);">
+        <div class="container">
+            <div class="grid-2" style="align-items: center; gap: var(--spacing-xl);">
+                <div class="reveal hover-zoom-container" style="border-radius: var(--border-radius-lg); max-height: 480px;">
+                    <!-- Chairman Image mockup -->
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800" alt="Ibrahim Wisam - Chairman Wish Holdings" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <span class="section-subtitle">Leadership Message</span>
+                    <h2 class="text-white" style="margin-bottom: var(--spacing-md);">Chairman's Vision</h2>
+                    <p style="margin-bottom: var(--spacing-sm); font-style: italic; color: #FFFFFF; font-size: 1.1rem; line-height: 1.6;">
+                        "We believe that global trade should not come at the expense of environmental preservation."
+                    </p>
+                    <p style="margin-bottom: var(--spacing-sm);">
+                        Maldives is famous for two things: luxury tourism and the finest tuna harvested one by one using sustainable poles. At Wish Holdings, we have organized the logistics and processing capacity required to place this eco-friendly seafood onto plates worldwide.
+                    </p>
+                    <p style="margin-bottom: var(--spacing-sm);">
+                        Our corporate model is expanding beyond seafood exports. We are executing the <strong>Wish Harbour Project</strong>, which integrates processing plants with marine conservation parks and luxury hospitality. We are also transitioning our entire infrastructure to operate on solar grids and implement a strict circular zero-waste economy.
+                    </p>
+                    <p style="margin-bottom: var(--spacing-md); font-weight: 500; color: #FFFFFF;">
+                        Ibrahim Wisam<br>
+                        <span class="text-gold" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Chairman & Chief Executive Officer</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision, Mission, and Values -->
+    <section class="section-padding" style="background-color: var(--color-secondary);">
+        <div class="container">
+            <div class="grid-3">
+                <div class="glass-card value-card reveal" style="transition-delay: 0.1s;">
+                    <div style="font-size: 2rem; color: var(--color-accent); margin-bottom: var(--spacing-sm);"><i class="fas fa-eye"></i></div>
+                    <h3 class="text-white" style="margin-bottom: var(--spacing-xs);">Our Vision</h3>
+                    <p>To lead the Indo-Pacific in ecological oceanic food processing, delivering premium sustainable marine items with zero compromises on quality, safety, and ethics.</p>
+                </div>
+                
+                <div class="glass-card value-card reveal" style="transition-delay: 0.2s;">
+                    <div style="font-size: 2rem; color: var(--color-accent); margin-bottom: var(--spacing-sm);"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="text-white" style="margin-bottom: var(--spacing-xs);">Our Mission</h3>
+                    <p>To supply global markets with fully traceable seafood through modern solar infrastructure, empowering local fishing communities and ensuring marine preservation.</p>
+                </div>
+
+                <div class="glass-card value-card reveal" style="transition-delay: 0.3s;">
+                    <div style="font-size: 2rem; color: var(--color-accent); margin-bottom: var(--spacing-sm);"><i class="fas fa-globe-americas"></i></div>
+                    <h3 class="text-white" style="margin-bottom: var(--spacing-xs);">Our Scope</h3>
+                    <p>From local cold-chain management to international trade certifications (HACCP, FSSC 22000, FDA), we guarantee compliance and grade quality for retail and wholesale partners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Timeline -->
+    <section class="section-padding" style="background-color: var(--color-primary);">
+        <div class="container">
+            <div class="text-center reveal" style="max-width: 600px; margin: 0 auto var(--spacing-xl) auto;">
+                <span class="section-subtitle">Heritage Timeline</span>
+                <h2 class="text-white">Our Journey & Milestones</h2>
+                <p>How a vision of local artisanal fishery support evolved into a premium international B2B holding structure.</p>
+            </div>
+            
+            <div class="timeline-container">
+                <div class="timeline-item left-timeline reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018</div>
+                        <h4 class="text-white" style="margin-bottom: 5px;">Incorporation & Local Fleet Alliance</h4>
+                        <p>Established Wish Holdings in Malé, forming purchasing cooperatives with artisanal pole-and-line fishermen across Male' and Himmafushi atolls.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right-timeline reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h4 class="text-white" style="margin-bottom: 5px;">Cold Storage & EU Approvals</h4>
+                        <p>Commissioned our first automated cold processing unit in Himmafushi, achieving full HACCP validation and initial exports to the EU.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left-timeline reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2022</div>
+                        <h4 class="text-white" style="margin-bottom: 5px;">Brand Expansion & Value-Added Goods</h4>
+                        <p>Launched the AQUATUNA™ canned tuna and AZURISH™ fish sausage brands, diversifying seafood offerings and scaling capacity by 150%.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right-timeline reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <h4 class="text-white" style="margin-bottom: 5px;">Solarization & Zero-Waste Facility</h4>
+                        <p>Equipped facilities with extensive rooftop solar installations, achieving 80%+ renewable energy operation and launching the zero-waste repurposing system.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left-timeline reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2026</div>
+                        <h4 class="text-white" style="margin-bottom: 5px;">The Wish Harbour Launch</h4>
+                        <p>Secured land concessions on Kandholhudhoo and Kanandhoo to initiate the unified "Wish Harbour" marine processing and eco-resort integration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="section-padding" style="background-color: var(--color-secondary);">
+        <div class="container">
+            <div class="text-center reveal" style="max-width: 600px; margin: 0 auto var(--spacing-xl) auto;">
+                <span class="section-subtitle">Board of Directors</span>
+                <h2 class="text-white">Corporate Leadership</h2>
+                <p>Governed by food technology specialists, logistics pioneers, and sustainability experts.</p>
+            </div>
+            
+            <div class="grid-3">
+                <!-- CEO -->
+                <div class="leader-card reveal" style="transition-delay: 0.1s;">
+                    <div class="leader-img">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800" alt="Ibrahim Wisam">
+                    </div>
+                    <div class="leader-info">
+                        <h4 class="text-white">Ibrahim Wisam</h4>
+                        <p class="text-gold" style="font-size: 0.8rem; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">Chairman & CEO</p>
+                    </div>
+                </div>
+                
+                <!-- Director Operations -->
+                <div class="leader-card reveal" style="transition-delay: 0.2s;">
+                    <div class="leader-img">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Mariyam Riza">
+                    </div>
+                    <div class="leader-info">
+                        <h4 class="text-white">Mariyam Riza</h4>
+                        <p class="text-gold" style="font-size: 0.8rem; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">Chief Operations Officer</p>
+                    </div>
+                </div>
+
+                <!-- QA Director -->
+                <div class="leader-card reveal" style="transition-delay: 0.3s;">
+                    <div class="leader-img">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=800" alt="Dr. Hussain Ahmed">
+                    </div>
+                    <div class="leader-info">
+                        <h4 class="text-white">Dr. Hussain Ahmed</h4>
+                        <p class="text-gold" style="font-size: 0.8rem; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">Director of Food Safety & QA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JS Files -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
